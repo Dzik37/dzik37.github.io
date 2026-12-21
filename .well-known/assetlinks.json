@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.dzik37.solproch",
+        "sha256_cert_fingerprints": ["DE:20:63:AA:96:5E:64:C3:6B:85:77:56:A6:CF:BB:1A:4C:68:4A:42:B2:5E:B5:6E:B9:BA:C2:FB:A6:C4:E4:FF"]
+      }
+    }]
