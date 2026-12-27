@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pl" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jak grać w Sól i Proch: poradnik kapitana</title>
+<meta name="description" content="Pierwsze kroki, walka kartami, układanie talii, klasy kapitana, rejsy, rozbudowa wyspy i napady. Poradnik do gry Sól i Proch.">
+<meta name="page-type" content="software"><meta name="site-kind" content="gaming">
+<meta name="theme-color" content="#07304d">
+<meta property="og:title" content="Jak grać w Sól i Proch"><meta property="og:description" content="Pierwsze kroki, walka, talia, rejsy i napady w jednym miejscu.">
+<meta property="og:image" content="https://dzik37.github.io/img/poster.jpg">
+<link rel="icon" href="img/ikona.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Paytone+One&family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--morze:#07304d;--morze2:#0a4a73;--fala:#0a6fa8;--drewno:#6b3d1b;--drewno2:#8d5426;--zloto:#ffc94a;--zloto2:#f29a1f;--krem:#fff3d8;--atrament:#2b1606;--r:18px;--wrap:min(1160px,100% - 48px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:500 18px/1.55 'Baloo 2',system-ui,sans-serif;color:var(--krem);background:var(--morze);-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:var(--wrap);margin-inline:auto}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--zloto);color:var(--atrament);padding:10px 16px;border-radius:10px;font-weight:800}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--zloto);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:'Paytone One',sans-serif;font-weight:400;line-height:1.08;margin:0;letter-spacing:.005em}
+h2{font-size:clamp(34px,4.4vw,56px);color:#fff}
+h3{font-size:26px}
+p{margin:0}
+.lead{font-size:clamp(18px,1.6vw,21px);color:#d9ecf7;max-width:36ch}
+
+/* przyciski jak w grze: zloty z brazowym spodem */
+.btn{--c:var(--zloto);display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:12px 26px 10px;border-radius:16px;font:800 19px/1 'Baloo 2',sans-serif;text-decoration:none;color:var(--atrament);background:linear-gradient(#ffe08a,var(--c));border:3px solid var(--atrament);box-shadow:0 6px 0 var(--atrament),0 12px 24px rgba(0,0,0,.35);transition:transform .16s cubic-bezier(.3,.7,.4,1.4),box-shadow .16s;position:relative;overflow:hidden;cursor:pointer}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);transition:transform .6s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 0 var(--atrament),0 16px 28px rgba(0,0,0,.35)}
+.btn:hover::after{transform:translateX(120%)}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--atrament),0 4px 10px rgba(0,0,0,.3)}
+.btn.drugi{--c:#cfeaff;background:linear-gradient(#fff,#cfeaff)}
+.btn svg{width:22px;height:22px;flex:none}
+.btn small{font-weight:600;font-size:14px;opacity:.75}
+
+/* nawigacja */
+.nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,box-shadow .3s}
+.nav.tlo{background:rgba(7,48,77,.92);backdrop-filter:blur(8px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+.znak{font:28px 'Paytone One';text-decoration:none;color:var(--zloto);-webkit-text-stroke:6px var(--atrament);paint-order:stroke fill}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{font-weight:700;text-decoration:none;background:linear-gradient(var(--zloto),var(--zloto)) 0 100%/0 3px no-repeat;padding:6px 0;transition:background-size .25s}
+.nav ul a:hover{background-size:100% 3px}
+.nav .btn{min-height:46px;padding:8px 18px 6px;font-size:17px;box-shadow:0 4px 0 var(--atrament)}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;isolation:isolate}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%;z-index:-2;animation:wjazd 2.2s cubic-bezier(.2,.7,.2,1) both}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(4,28,46,.9) 0%,rgba(4,28,46,.72) 38%,rgba(4,28,46,0) 66%),linear-gradient(0deg,var(--morze) 0%,transparent 22%)}
+.hero .wrap{padding-block:110px 90px}
+.brew{display:inline-block;font-weight:800;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--atrament);background:var(--zloto);padding:5px 14px 3px;border-radius:40px;border:2px solid var(--atrament)}
+.hero h1{font-size:clamp(52px,10.5vw,148px);white-space:nowrap;color:var(--zloto);-webkit-text-stroke:clamp(12px,1.6vw,22px) var(--atrament);paint-order:stroke fill;text-shadow:0 9px 0 var(--atrament),0 20px 40px rgba(0,0,0,.5);margin:18px 0 14px}
+.hero .lead{margin-bottom:34px}
+.akcje{display:flex;flex-wrap:wrap;gap:18px 20px;align-items:center}
+.drob{margin-top:22px;font-size:15px;color:#b8d6ea}
+.drob a{font-weight:700}
+[data-enter]>*{animation:wej .8s cubic-bezier(.2,.8,.2,1.15) both}
+[data-enter]>*:nth-child(2){animation-delay:.12s}[data-enter]>*:nth-child(3){animation-delay:.24s}[data-enter]>*:nth-child(4){animation-delay:.36s}[data-enter]>*:nth-child(5){animation-delay:.48s}
+@keyframes wej{from{opacity:0;transform:translateY(28px) scale(.96)}}
+@keyframes wjazd{from{transform:scale(1.12);filter:brightness(.6)}}
+.fala{position:absolute;left:0;right:0;bottom:-1px;height:70px;z-index:0}
+
+/* sekcje: jedna na ekran */
+main>section:not(.hero){min-height:100svh;display:flex;align-items:center;padding-block:96px}
+main>section>.wrap{width:var(--wrap)}
+.naglowek{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:40px;flex-wrap:wrap}
+.naglowek p{max-width:44ch;color:#cfe3f0}
+
+/* zwiastun */
+#zwiastun{background:radial-gradient(120% 80% at 50% 0%,var(--morze2),var(--morze) 70%)}
+.rama{position:relative;padding:14px;border-radius:26px;background:linear-gradient(var(--drewno2),var(--drewno));border:3px solid var(--atrament);box-shadow:0 10px 0 var(--atrament),0 30px 60px rgba(0,0,0,.45)}
+.rama::before,.rama::after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:#e8c27a;box-shadow:0 1px 0 var(--atrament);top:5px;left:9px}
+.rama::after{left:auto;right:9px}
+.rama video{width:100%;aspect-ratio:16/9;border-radius:14px;background:#000;object-fit:cover}
+.graj{position:absolute;inset:14px;display:grid;place-items:center;border:0;border-radius:14px;background:radial-gradient(circle,rgba(0,0,0,.05),rgba(0,0,0,.35));cursor:pointer;transition:opacity .3s}
+.graj span{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(#ffe08a,var(--zloto));border:4px solid var(--atrament);box-shadow:0 7px 0 var(--atrament),0 18px 40px rgba(0,0,0,.5);transition:transform .2s cubic-bezier(.3,.7,.4,1.5)}
+.graj:hover span{transform:scale(1.08)}
+.graj:active span{transform:scale(.96) translateY(4px)}
+.graj svg{width:40px;margin-left:8px;fill:var(--atrament)}
+.graj.ukryj{opacity:0;pointer-events:none}
+
+/* gra: trzy kafle */
+#gra{background:linear-gradient(var(--morze),#0b5583)}
+.kafle{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.kafel{background:var(--krem);color:var(--atrament);border-radius:22px;border:3px solid var(--atrament);box-shadow:0 8px 0 var(--atrament);overflow:hidden;transition:transform .2s,box-shadow .2s}
+.kafel:hover{transform:translateY(-2px);box-shadow:0 10px 0 var(--atrament)}
+.kafel figure{margin:0;aspect-ratio:4/3;overflow:hidden;border-bottom:3px solid var(--atrament)}
+.kafel img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.kafel:hover img{transform:scale(1.03)}
+.kafel div{padding:22px 24px 26px}
+.kafel h3{color:var(--drewno);margin-bottom:8px}
+.kafel p{font-size:17px;line-height:1.5}
+
+/* jak grać */
+#jak{background:linear-gradient(#0b5583,var(--morze))}
+.kroki{margin:0 0 40px;padding:0;list-style:none;counter-reset:k;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.kroki li{counter-increment:k;border-top:3px solid var(--zloto);padding-top:20px}
+.kroki h3{display:flex;align-items:center;gap:14px;margin-bottom:10px;color:#fff}
+.kroki h3::before{content:counter(k);width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:22px;background:var(--zloto);border:3px solid var(--atrament);color:var(--atrament)}
+/* karty */
+#karty{background:radial-gradient(90% 70% at 70% 55%,#145f8c,var(--morze) 72%);overflow:hidden}
+.karty-uk{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:center}
+.rody{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 34px;padding:0;list-style:none}
+.rody li{font-weight:800;font-size:16px;padding:6px 14px 4px;border-radius:30px;border:2px solid var(--atrament);color:#fff;background:var(--k);box-shadow:0 3px 0 var(--atrament)}
+.wachlarz{position:relative;height:min(520px,62vw);--sp:46%}
+.wachlarz img{position:absolute;left:50%;bottom:0;width:clamp(96px,12.5vw,176px);transform-origin:50% 120%;transform:translateX(-50%) rotate(0) translateY(40px);opacity:0;filter:drop-shadow(0 12px 14px rgba(0,0,0,.45));transition:transform .7s cubic-bezier(.2,.8,.25,1.25),opacity .4s;transition-delay:calc(var(--i)*80ms)}
+.wachlarz.rozdaj img{opacity:1;transform:translateX(calc(-50% + (var(--i) - 3) * var(--sp))) rotate(calc((var(--i) - 3) * 7deg)) translateY(calc(var(--d) * 1px))}
+.wachlarz.rozdaj img:hover{transform:translateX(calc(-50% + (var(--i) - 3) * var(--sp))) rotate(calc((var(--i) - 3) * 7deg)) translateY(calc(var(--d) * 1px - 34px)) scale(1.06);transition-delay:0s;z-index:9}
+
+/* pobierz */
+#pobierz{background:linear-gradient(#0b5583,var(--morze))}
+.dwie{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.panel{background:var(--krem);color:var(--atrament);border:3px solid var(--atrament);border-radius:22px;box-shadow:0 8px 0 var(--atrament);padding:32px 34px 34px;display:flex;flex-direction:column}
+.panel h3{display:flex;align-items:center;gap:14px;margin-bottom:20px;color:var(--drewno)}
+.panel h3 svg{width:36px;height:36px}
+.panel ol{margin:0 0 28px;padding:0;counter-reset:k;list-style:none;display:grid;gap:14px;flex:1}
+.panel li{counter-increment:k;display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start;font-size:17px;line-height:1.45}
+.panel li::before{content:counter(k);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:20px 'Paytone One';background:var(--zloto);border:2px solid var(--atrament);color:var(--atrament)}
+.panel .btn{align-self:flex-start}
+
+footer{padding:28px 0 40px;background:#041d30;color:#9fc1d8;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  .nav ul{display:none}
+  .kroki{grid-template-columns:1fr;gap:26px}
+  .kafle{grid-template-columns:repeat(2,1fr)}
+  .dwie,.karty-uk{grid-template-columns:1fr}
+  .kafel figure{aspect-ratio:16/9}
+  main>section:not(.hero){min-height:auto;padding-block:84px}
+  .hero::before{background:linear-gradient(0deg,rgba(4,28,46,.95) 0%,rgba(4,28,46,.7) 45%,rgba(4,28,46,.15) 80%)}
+  .hero{align-items:flex-end}
+  .hero>img{object-position:72% 40%}
+  .wachlarz{height:330px}
+}
+@media (max-width:640px){.kafle{grid-template-columns:1fr}}
+@media (max-width:520px){
+  :root{--wrap:calc(100% - 36px)}
+  .akcje .btn{width:100%;justify-content:center}
+  .nav .btn{display:none}
+  .graj span{width:68px;height:68px}.graj svg{width:26px;margin-left:5px}
+  .panel{padding:26px 22px}
+  .panel .btn{align-self:stretch;justify-content:center}
+  .wachlarz img{width:104px}
+  .wachlarz{--sp:30%;height:280px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .wachlarz img{opacity:1}
+  html{scroll-behavior:auto}
+}
+
+/* ---- poradnik ---- */
+main>section:not(.hero){min-height:0;display:block;padding-block:80px;scroll-margin-top:60px}
+.nav{background:rgba(7,48,77,.94)}
+.pocz{padding-top:150px!important;background:radial-gradient(120% 90% at 50% 0%,var(--morze2),var(--morze) 75%)}
+.pocz h1{font-size:clamp(40px,6.4vw,84px);color:var(--zloto);-webkit-text-stroke:clamp(8px,1vw,14px) var(--atrament);paint-order:stroke fill;text-shadow:0 6px 0 var(--atrament);margin-bottom:18px}
+.pocz .lead{max-width:52ch}
+.spis{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 0;padding:0;list-style:none}
+.spis a{display:inline-flex;align-items:center;min-height:44px;padding:4px 18px 2px;border-radius:30px;border:2px solid var(--atrament);background:var(--krem);color:var(--atrament);font-weight:800;text-decoration:none;box-shadow:0 3px 0 var(--atrament);transition:transform .15s}
+.spis a:hover{transform:translateY(-2px)}.spis a:active{transform:translateY(2px)}
+.para{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:64px;align-items:center}
+.para.odw{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}.para.odw>.tel{order:-1}
+section h2{margin-bottom:14px}.wst{font-size:19px;color:#d9ecf7;max-width:60ch;margin-bottom:28px}
+.tel{position:relative;margin:0 auto;width:min(330px,100%);padding:10px;border-radius:42px;background:#15131a;border:2px solid #6b6478;box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.tel img{width:100%;height:auto;border-radius:32px}
+.tel>b{position:absolute;width:36px;height:36px;margin:-18px;border-radius:50%;display:grid;place-items:center;font:20px 'Paytone One';background:var(--zloto);color:var(--atrament);border:3px solid var(--atrament);box-shadow:0 3px 8px rgba(0,0,0,.5)}
+.nr{margin:0;padding:0;list-style:none;counter-reset:n;display:grid;gap:18px}
+.nr li{counter-increment:n;display:grid;grid-template-columns:40px 1fr;gap:16px;align-items:start}
+.nr li::before{content:counter(n);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:20px 'Paytone One';background:var(--zloto);color:var(--atrament);border:3px solid var(--atrament)}
+.nr b,.kr b{display:block;font-size:20px;line-height:1.35;color:#fff}
+.jasna{background:linear-gradient(#0b5583,#0a4a73)}
+.rada{margin-top:30px;padding:18px 24px 16px;border-radius:18px;background:var(--krem);color:var(--atrament);border:3px solid var(--atrament);box-shadow:0 6px 0 var(--atrament);max-width:68ch}
+.rada b{color:var(--drewno)}
+.rodyw{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:34px}
+.rod{background:var(--krem);color:var(--atrament);border:3px solid var(--atrament);border-radius:20px;overflow:hidden;box-shadow:0 6px 0 var(--atrament)}
+.rod h3{background:var(--k);color:#fff;padding:12px 18px 10px;font-size:23px;border-bottom:3px solid var(--atrament)}
+.rod>p{padding:14px 18px 6px;font-weight:700;line-height:1.35}
+.rod dl{margin:0;padding:0 18px 16px}.rod dl div{padding:8px 0;border-top:1px solid #d9c394}.rod dt{font-weight:800;color:var(--drewno);font-size:15px}.rod dd{margin:0;font-size:16px;line-height:1.35}
+.slowa{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 40px;margin:34px 0 0}.slowa div{border-top:2px solid rgba(255,201,74,.45);padding-top:10px}.slowa dt{font-weight:800;font-size:20px;color:var(--zloto)}.slowa dd{margin:0}
+.klasy{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.kla{background:var(--krem);color:var(--atrament);border:3px solid var(--atrament);border-radius:20px;overflow:hidden;box-shadow:0 6px 0 var(--atrament)}
+.kla img{width:100%;aspect-ratio:1/1.05;object-fit:contain;object-position:50% 100%;background:linear-gradient(#8fd8f5,#e6f7ff);border-bottom:3px solid var(--atrament)}
+.kla div{padding:16px 18px 18px}.kla h3{color:var(--drewno);margin-bottom:6px;font-size:23px}.kla p{font-size:16.5px;line-height:1.42}.kla p+p{margin-top:8px}
+.kr{margin:0;padding:0;list-style:none;display:grid;gap:18px}.kr li{border-left:5px solid var(--zloto);padding-left:18px}
+.dwa{display:grid;grid-template-columns:repeat(2,1fr);gap:26px 48px}
+.kon{text-align:center}.kon .akcje{justify-content:center;margin-top:26px}
+@media (max-width:1000px){.rodyw,.klasy{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:900px){.para,.para.odw{grid-template-columns:1fr;gap:38px}.para.odw>.tel{order:0}main>section:not(.hero){padding-block:60px}.dwa,.slowa{grid-template-columns:1fr}.pocz{padding-top:120px!important}}
+@media (max-width:520px){.rodyw{grid-template-columns:1fr}.klasy{gap:14px}.kla div{padding:12px 12px 14px}.kla h3{font-size:20px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#tresc">Przejdź do treści</a>
+<header class="nav" id="nav"><div class="wrap">
+  <a class="znak" href="./">Sól i Proch</a>
+  <ul><li><a href="./#zwiastun">Zwiastun</a></li><li><a href="./#gra">O grze</a></li><li><a href="poradnik.html" aria-current="page">Jak grać</a></li><li><a href="./#pobierz">Instalacja</a></li></ul>
+  <a class="btn" href="SolIProch.apk" download>Pobierz APK</a>
+</div></header>
+<main id="tresc">
+<section class="pocz"><div class="wrap">
+  <h1>Jak grać</h1>
+  <p class="lead">Budujesz wyspę, układasz talię i pływasz po łupy. Tu znajdziesz zasady i rady, dzięki którym pierwszy rejs nie skończy się na dnie.</p>
+  <nav aria-label="Rozdziały"><ul class="spis"><li><a href="#start">Początek</a></li><li><a href="#walka">Walka</a></li><li><a href="#talia">Talia</a></li><li><a href="#kapitan">Kapitan</a></li><li><a href="#rejs">Rejs</a></li><li><a href="#wyspa">Wyspa</a></li><li><a href="#napad">Napady</a></li><li><a href="#rywale">Rywale</a></li></ul></nav>
+</div></section>
+
+<section id="start" class="jasna"><div class="wrap para"><div>
+  <h2>Pierwsze kroki</h2><p class="wst">Rób to, co podpowiada zielony pasek Cel na wyspie. Każdy cel daje złoto i drewno, a dalsze też perły.</p>
+  <ol class="nr"><li><div><b>Postaw Tartak</b>Stuknij Buduj, wybierz Tartak i postaw go, gdzie chcesz. Daje drewno także wtedy, gdy nie grasz.</div></li><li><div><b>Zrób pierwszy napad</b>Czerwony przycisk Napad. Dziewięcioro ochotników płynie z Tobą za darmo, a zdobyta wyspa płaci złoto co godzinę.</div></li><li><div><b>Sprowadź mieszkańców</b>Zbuduj Domek, Farmę i Studnię. Ludzie przypływają sami, gdy mają gdzie spać, co jeść i co pić. Płacą podatki i pracują.</div></li><li><div><b>Wypłyń w rejs</b>Wielki przycisk Wypłyń na dole. Wygrywaj walki i zbieraj łup, a po powrocie do portu dostaniesz skrzynię z kartami.</div></li><li><div><b>Otwieraj skrzynie</b>Mieścisz cztery naraz. Zwykła otwiera się 3 godziny, legendarna 24. Zacznij od razu, żeby czas nie uciekał.</div></li></ol>
+</div><figure class="tel"><img src="img/p_wyspa.webp" width="828" height="1800" alt="Ekran wyspy: zasoby na górze, budynki, przyciski Napad, Buduj i Wypłyń" loading="lazy"></figure></div></section>
+
+<section id="walka"><div class="wrap para odw"><div>
+  <h2>Walka</h2><p class="wst">Walczysz turami. Rzucasz karty, kończysz turę, a potem uderza wróg.</p>
+  <ol class="nr"><li><div><b>Zamiar wroga</b>Dymek nad głową mówi, co wróg zrobi w następnej turze. Miecz to cios, tarcza to osłona. Najpierw spójrz tutaj.</div></li><li><div><b>Twoje życie</b>Jest jedno na cały rejs, więc nie trać go w łatwych walkach. Osłona przyjmuje ciosy do Twojej następnej tury.</div></li><li><div><b>Koniec tury</b>Stuknij, gdy nie masz już czego zagrać. Do 2 niewypitych butelek przechodzi na następną turę.</div></li><li><div><b>Rum</b>Nim płacisz za karty. W pierwszej turze masz jedną butelkę, w każdej następnej o jedną więcej, aż do 10.</div></li><li><div><b>Karty</b>Rzuć kartę palcem w górę, żeby ją zagrać. Przytrzymaj, żeby przeczytać, co robi. Liczba w rogu to koszt w rumie.</div></li></ol>
+  <p class="rada"><b>Zagrane karty nie wracają w tej walce.</b> Gdy talia się skończy, zostają Ci pięści. Długie walki wygrywa większa talia i karty, które dobierają następne.</p>
+</div><figure class="tel"><img src="img/p_walka.webp" width="828" height="1800" alt="Ekran walki z zaznaczonym zamiarem wroga, życiem, końcem tury, rumem i kartami" loading="lazy"><b style="left:37%;top:36.5%" aria-hidden="true">1</b><b style="left:6%;top:64.5%" aria-hidden="true">2</b><b style="left:62%;top:64%" aria-hidden="true">3</b><b style="left:95%;top:72.4%" aria-hidden="true">4</b><b style="left:22%;top:92%" aria-hidden="true">5</b></figure></div></section>
+
+<section id="talia" class="jasna"><div class="wrap">
+  <h2>Układanie talii</h2><p class="wst">Talia ma od 10 do 30 kart. Każda karta należy do jednego z ośmiu rodów. Im więcej kart jednego rodu, tym lepsza premia: pierwsza przy 5, druga przy 9, trzecia przy 13. Najpewniejszy przepis to jeden mocny ród i drugi do pomocy.</p>
+  <div class="rodyw"><article class="rod" style="--k:#e0522e"><h3>Proch</h3><p>Ogień i wybuchy</p><dl><div><dt>5 kart</dt><dd>Ogień, który nakładasz, +1</dd></div><div><dt>9 kart</dt><dd>Na początku walki: ogień 5 wszystkim</dd></div><div><dt>13 kart</dt><dd>Pierwsza karta Prochu w turze: ogień 4 wszystkim</dd></div><div><dt>3 w turze</dt><dd>Zadaj 6 wszystkim</dd></div></dl></article><article class="rod" style="--k:#b22a48"><h3>Ostrza</h3><p>Broń, noże i krwawienie</p><dl><div><dt>5 kart</dt><dd>Na początku walki: broń 2 na 3 ciosy</dd></div><div><dt>9 kart</dt><dd>Krwawienie, które nakładasz, +1</dd></div><div><dt>13 kart</dt><dd>Pierwsza karta Ostrzy w turze: zadaj 6, krwawienie 1</dd></div><div><dt>3 w turze</dt><dd>Krwawienie 3</dd></div></dl></article><article class="rod" style="--k:#51677f"><h3>Żelazo</h3><p>Osłona i pancerz</p><dl><div><dt>5 kart</dt><dd>Na początku walki: pancerz 5</dd></div><div><dt>9 kart</dt><dd>Co turę: pancerz 2</dd></div><div><dt>13 kart</dt><dd>Co turę: kolce 1</dd></div><div><dt>3 w turze</dt><dd>Pancerz 6</dd></div></dl></article><article class="rod" style="--k:#1487b8"><h3>Morze</h3><p>Dobieranie kart i wielkie fale</p><dl><div><dt>5 kart</dt><dd>Na początku walki: dobierz 1 kartę</dd></div><div><dt>9 kart</dt><dd>Po każdej karcie Morza: osłona 3</dd></div><div><dt>13 kart</dt><dd>Pierwsza karta Morza w turze: rum +1</dd></div><div><dt>3 w turze</dt><dd>Dobierz 2 karty</dd></div></dl></article><article class="rod" style="--k:#c07a1c"><h3>Rum</h3><p>Leczenie i ryzyko na krawędzi</p><dl><div><dt>5 kart</dt><dd>Na początku walki: rum +1</dd></div><div><dt>9 kart</dt><dd>Co turę: ulecz 3</dd></div><div><dt>13 kart</dt><dd>Co turę: rum +1</dd></div><div><dt>3 w turze</dt><dd>Rum +2</dd></div></dl></article><article class="rod" style="--k:#2f8a52"><h3>Załoga</h3><p>Ludzie, którzy walczą co turę</p><dl><div><dt>5 kart</dt><dd>Na początku walki: majtek wchodzi na pokład</dd></div><div><dt>9 kart</dt><dd>Nowa załoga działa o 1 mocniej</dd></div><div><dt>13 kart</dt><dd>Na pokładzie mieści się o 1 osobę więcej</dd></div><div><dt>3 w turze</dt><dd>Załoga działa</dd></div></dl></article><article class="rod" style="--k:#7141a3"><h3>Klątwa</h3><p>Osłabianie wrogów i mroczne pakty</p><dl><div><dt>5 kart</dt><dd>Na początku walki: strach 1 wszystkim</dd></div><div><dt>9 kart</dt><dd>Na początku walki: krwawienie 2 wszystkim</dd></div><div><dt>13 kart</dt><dd>Co turę: krwawienie 1 wszystkim</dd></div><div><dt>3 w turze</dt><dd>Wyłom 2 wszystkim, Strach 1 wszystkim</dd></div></dl></article><article class="rod" style="--k:#a8871a"><h3>Skarb</h3><p>Rum, dobieranie i tanie karty</p><dl><div><dt>5 kart</dt><dd>Na początku walki: następna karta tańsza o 2</dd></div><div><dt>9 kart</dt><dd>Na początku walki: wypatrz kartę</dd></div><div><dt>13 kart</dt><dd>Pierwsza karta Skarbu w turze: następna karta tańsza o 1, dobierz 1 kartę</dd></div><div><dt>3 w turze</dt><dd>Następna karta tańsza o 2, Dobierz 1 kartę</dd></div></dl></article></div>
+  <dl class="slowa"><div><dt>Kombo</dt><dd>Działa, gdy to nie jest Twoja pierwsza karta w turze. Zacznij od czegoś taniego.</dd></div><div><dt>Synergia</dt><dd>Działa, gdy w tej albo poprzedniej turze poszła już karta wskazanego rodu.</dd></div><div><dt>Finał</dt><dd>Działa, gdy po zagraniu nie zostaje Ci ani jedna butelka rumu.</dd></div><div><dt>Zapas</dt><dd>Działa, gdy po zagraniu zostaje Ci tyle rumu, ile napisano. Nic nie dopłacasz.</dd></div><div><dt>Okrzyk bojowy</dt><dd>Działa, gdy to Twoja pierwsza karta w turze.</dd></div><div><dt>Desperacja</dt><dd>Działa, gdy masz najwyżej połowę życia.</dd></div></dl>
+  <p class="rada"><b>Złota obwódka na karcie</b> znaczy, że jej warunek jest spełniony i karta zadziała mocniej. Nie wiesz, co wybrać? Przycisk „Ułóż za mnie” złoży talię z tego, co masz.</p>
+</div></section>
+
+<section id="kapitan"><div class="wrap">
+  <h2>Cztery klasy kapitana</h2><p class="wst">Klasa daje własną moc, której używasz raz na turę za 1 rum, i karty, których nie dostanie nikt inny. Zmienisz ją później w Akademii.</p>
+  <div class="klasy">
+  <article class="kla"><img src="img/p_ogn.webp" alt="Ogniomistrz w czerwonym płaszczu" loading="lazy"><div><h3>Ogniomistrz</h3><p>Podpala wszystkich naraz, a płonący wrogowie biją słabiej.</p><p><b>Pasuje:</b> Proch</p></div></article>
+  <article class="kla"><img src="img/p_abd.webp" alt="Abordażysta z szablą" loading="lazy"><div><h3>Abordażysta</h3><p>Gra dużo tanich kart. Co trzecia karta w turze zadaje dodatkowe 5.</p><p><b>Pasuje:</b> Ostrza</p></div></article>
+  <article class="kla"><img src="img/p_pan.webp" alt="Pancernik w niebieskim płaszczu" loading="lazy"><div><h3>Pancernik</h3><p>Połowa osłony, najwyżej 15, zostaje mu na następną turę. Dobry na początek.</p><p><b>Pasuje:</b> Żelazo</p></div></article>
+  <article class="kla"><img src="img/p_her.webp" alt="Herszt w fioletowym płaszczu" loading="lazy"><div><h3>Herszt</h3><p>Zaczyna walkę z małpką, a jego załoga bije co turę za niego.</p><p><b>Pasuje:</b> Załoga</p></div></article>
+  </div>
+  <p class="rada"><b>Nie zapomnij o punktach rozwoju.</b> Każdy poziom kapitana daje punkt do rozdania w zakładce Kapitan. Kuźnia ulepsza karty, a talizmany z trudnych walk działają przez cały czas.</p>
+</div></section>
+
+<section id="rejs" class="jasna"><div class="wrap para"><div>
+  <h2>Rejs</h2><p class="wst">Na mapie sam wybierasz drogę. Na jej końcu czeka władca tych wód.</p>
+  <ul class="kr">
+  <li><b>Wybieraj wyspę z głową</b>Zwykła walka jest bezpieczna, elita trudniejsza, ale daje talizman. Zatoka z ogniskiem leczy 35% życia, a u kupca kupisz karty.</li>
+  <li><b>Wracaj, póki czas</b>Do portu możesz wrócić w każdej chwili z całym ładunkiem. Przegrana walka zabiera połowę łupu.</li>
+  <li><b>Patrz na pogodę</b>W nocy nie widać zamiarów wroga, ale łup jest większy o 35%. Przypływ daje na start butelkę rumu więcej, a wrogom więcej życia.</li>
+  <li><b>Władca ma straż</b>Najpierw pokonujesz jego ludzi, dopiero potem jego. Zostaw mocne karty na drugą część walki.</li>
+  <li><b>Trzy wody, potem głębiny</b>Za pokonanie władcy otwierają się następne: Wody Kraba, Wody Węża i Wody Widma. Każde mają własne karty do zdobycia.</li></ul>
+</div><figure class="tel"><img src="img/p_mapa.webp" width="828" height="1800" alt="Mapa rejsu z wyspami i statkiem" loading="lazy"></figure></div></section>
+
+<section id="wyspa"><div class="wrap">
+  <h2>Rozbudowa wyspy</h2><p class="wst">Na wyspie jest 26 budynków, większość do 7. poziomu. Żaden nie może wyprzedzić Twierdzy, więc to ona wyznacza tempo.</p>
+  <ul class="kr dwa">
+  <li><b>Twierdza</b>Gdy masz złoto, rozbudowuj ją w pierwszej kolejności. Odblokowuje budynki i działa.</li>
+  <li><b>Tartak, Skarbiec, Chata rybaka</b>Pracują także wtedy, gdy nie grasz. Zaglądaj i zbieraj, bo pełny skład przestaje rosnąć.</li>
+  <li><b>Kuźnia i Tawerna</b>Kuźnia ulepsza karty, a Tawerna leczy kapitana po każdej wygranej. Bez nich dalekie rejsy są bardzo trudne.</li>
+  <li><b>Chata cieśli</b>Sprowadza drugiego budowniczego. Dwie budowy naraz to dwa razy szybszy rozwój.</li>
+  <li><b>Stocznia</b>Wysyła załogę na wyprawy. Nocny rajd trwa 8 godzin, więc wyślij go przed snem.</li>
+  <li><b>Działa, mury i pułapki</b>Bronią przed piratami i innymi graczami. Wieża trafia papugi i balony, armata tylko to, co chodzi po ziemi.</li></ul>
+</div></section>
+
+<section id="napad" class="jasna"><div class="wrap para odw"><div>
+  <h2>Napady na wyspy</h2><p class="wst">Wojsko szkolisz w Koszarach, Zwierzyńcu i Warsztacie. W bitwie stukasz brzeg i tam schodzą Twoi ludzie.</p>
+  <ol class="nr"><li><div><b>Obejrzyj bazę</b>Stuknij działo, a zobaczysz jego zasięg. Szukaj strony, którą broni najmniej dział.</div></li><li><div><b>Najpierw twardzi</b>Osiłek albo Krab pancerny idzie przodem i zbiera kule za innych.</div></li><li><div><b>Potem mury</b>Bombiarz robi dziurę w murze, Małpa przez niego przeskakuje, a Taran jedzie prosto do Twierdzy.</div></li><li><div><b>Na końcu strzelcy</b>Strzelec i Harpunnik biją z daleka, jeśli ktoś stoi przed nimi. Medyczka leczy wszystkich wokół siebie.</div></li><li><div><b>Zburz Twierdzę</b>To wystarczy do zwycięstwa. Trzy gwiazdki dostaniesz, gdy zburzysz wszystko.</div></li></ol>
+</div><figure class="tel"><img src="img/p_napad.webp" width="828" height="1800" alt="Napad na wrogą wyspę: wojsko schodzi na brzeg pod ogniem dział" loading="lazy"></figure></div></section>
+
+<section id="rywale"><div class="wrap">
+  <h2>Gra z innymi</h2><p class="wst">Potrzebujesz konta. Załóż je e-mailem na starcie albo w Ustawieniach, a przy okazji zapiszesz grę w chmurze.</p>
+  <ul class="kr dwa">
+  <li><b>Pojedynek</b>Gdy rywal jest w grze, wyzwij go na walkę kapitanów na karty. Zwycięzca dostaje 30 pucharów i trochę złota, przegrany traci 10 pucharów.</li>
+  <li><b>Najazd</b>Gdy rywala nie ma, możesz najechać jego wyspę i zabrać do 20% złota, drewna, jedzenia i wody.</li>
+  <li><b>Tarcza</b>Po najeździe wyspa ma 8 godzin spokoju. W dzienniku obrony obejrzysz powtórkę i zobaczysz, gdzie brakuje działa.</li>
+  <li><b>Ranking</b>Lista rywali układa się według pucharów. Wyślij grę znajomym i sprawdźcie, kto rządzi zatoką.</li></ul>
+</div></section>
+
+<section class="jasna kon"><div class="wrap"><h2>W drogę!</h2><div class="akcje"><a class="btn" href="SolIProch.apk" download>Pobierz na Androida</a><a class="btn drugi" href="https://dzik37.github.io/sol-i-proch/">Graj w przeglądarce</a></div></div></section>
+</main>
+<footer><div class="wrap"><span>Sól i Proch · 2026</span><a href="./">Strona główna</a></div></footer>
+</body></html>

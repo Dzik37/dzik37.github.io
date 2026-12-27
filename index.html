@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sól i Proch: piracka gra karciana na telefon</title>
-<meta name="description" content="Zbuduj wyspę, ułóż talię z ponad 200 kart i pokonaj władców mórz. Darmowa gra na Androida i iPhone'a.">
+<meta name="description" content="Zbuduj wyspę, ułóż talię z 274 kart i pokonaj władców mórz. Darmowa gra na Androida i iPhone'a.">
 <meta name="page-type" content="software"><meta name="site-kind" content="gaming">
 <meta name="theme-color" content="#07304d">
 <meta property="og:title" content="Sól i Proch: piracka gra karciana na telefon">
 <meta property="og:description" content="Zbuduj wyspę, ułóż talię i pokonaj władców mórz. Za darmo na Androida i iPhone'a.">
-<meta property="og:image" content="https://dzik37.github.io/img/poster.jpg">
+<meta property="og:image" content="https://dzik37.github.io/img/poster.jpg?v=3">
 <meta property="og:type" content="website">
 <link rel="icon" href="img/ikona.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Paytone+One&family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/hero.jpg">
+<link rel="preload" as="image" href="img/hero.jpg?v=3">
 <style>
 :root{--morze:#07304d;--morze2:#0a4a73;--fala:#0a6fa8;--drewno:#6b3d1b;--drewno2:#8d5426;--zloto:#ffc94a;--zloto2:#f29a1f;--krem:#fff3d8;--atrament:#2b1606;--r:18px;--wrap:min(1160px,100% - 48px)}
 *{box-sizing:border-box}
@@ -90,7 +90,7 @@ main>section>.wrap{width:var(--wrap)}
 
 /* gra: trzy kafle */
 #gra{background:linear-gradient(var(--morze),#0b5583)}
-.kafle{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.kafle{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
 .kafel{background:var(--krem);color:var(--atrament);border-radius:22px;border:3px solid var(--atrament);box-shadow:0 8px 0 var(--atrament);overflow:hidden;transition:transform .2s,box-shadow .2s}
 .kafel:hover{transform:translateY(-2px);box-shadow:0 10px 0 var(--atrament)}
 .kafel figure{margin:0;aspect-ratio:4/3;overflow:hidden;border-bottom:3px solid var(--atrament)}
@@ -100,6 +100,12 @@ main>section>.wrap{width:var(--wrap)}
 .kafel h3{color:var(--drewno);margin-bottom:8px}
 .kafel p{font-size:17px;line-height:1.5}
 
+/* jak grać */
+#jak{background:linear-gradient(#0b5583,var(--morze))}
+.kroki{margin:0 0 40px;padding:0;list-style:none;counter-reset:k;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.kroki li{counter-increment:k;border-top:3px solid var(--zloto);padding-top:20px}
+.kroki h3{display:flex;align-items:center;gap:14px;margin-bottom:10px;color:#fff}
+.kroki h3::before{content:counter(k);width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:22px;background:var(--zloto);border:3px solid var(--atrament);color:var(--atrament)}
 /* karty */
 #karty{background:radial-gradient(90% 70% at 70% 55%,#145f8c,var(--morze) 72%);overflow:hidden}
 .karty-uk{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:center}
@@ -126,7 +132,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 @media (max-width:900px){
   .nav ul{display:none}
-  .kafle,.dwie,.karty-uk{grid-template-columns:1fr}
+  .kroki{grid-template-columns:1fr;gap:26px}
+  .kafle{grid-template-columns:repeat(2,1fr)}
+  .dwie,.karty-uk{grid-template-columns:1fr}
   .kafel figure{aspect-ratio:16/9}
   main>section:not(.hero){min-height:auto;padding-block:84px}
   .hero::before{background:linear-gradient(0deg,rgba(4,28,46,.95) 0%,rgba(4,28,46,.7) 45%,rgba(4,28,46,.15) 80%)}
@@ -134,10 +142,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .hero>img{object-position:72% 40%}
   .wachlarz{height:330px}
 }
+@media (max-width:640px){.kafle{grid-template-columns:1fr}}
 @media (max-width:520px){
   :root{--wrap:calc(100% - 36px)}
   .akcje .btn{width:100%;justify-content:center}
   .nav .btn{display:none}
+  .graj span{width:68px;height:68px}.graj svg{width:26px;margin-left:5px}
   .panel{padding:26px 22px}
   .panel .btn{align-self:stretch;justify-content:center}
   .wachlarz img{width:104px}
@@ -154,17 +164,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <a class="skip" href="#tresc">Przejdź do treści</a>
 <header class="nav" id="nav"><div class="wrap">
   <a class="znak" href="#start">Sól i Proch</a>
-  <ul><li><a href="#zwiastun">Zwiastun</a></li><li><a href="#gra">O grze</a></li><li><a href="#pobierz">Instalacja</a></li></ul>
+  <ul><li><a href="#zwiastun">Zwiastun</a></li><li><a href="#gra">O grze</a></li><li><a href="poradnik.html">Jak grać</a></li><li><a href="#pobierz">Instalacja</a></li></ul>
   <a class="btn" href="SolIProch.apk" download>Pobierz APK</a>
 </div></header>
 
 <main id="tresc">
 <section class="hero" id="start">
-  <img src="img/hero.jpg" alt="Piracka wyspa z twierdzą, tawerną i statkiem przy pomoście" fetchpriority="high">
+  <img src="img/hero.jpg?v=3" alt="Piracka wyspa z twierdzą, tawerną i statkiem przy pomoście" fetchpriority="high">
   <div class="wrap" data-enter>
     <span class="brew">Piracka gra karciana na telefon</span>
     <h1>Sól i Proch</h1>
-    <p class="lead">Zbuduj wyspę, ułóż talię z 224 kart i wypłyń po skarby władców mórz. Za darmo, na Androida i iPhone'a.</p>
+    <p class="lead">Zbuduj wyspę, ułóż talię z 274 kart i wypłyń po skarby władców mórz. Za darmo, na Androida i iPhone'a.</p>
     <div class="akcje">
       <a class="btn" href="SolIProch.apk" download><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3v11.2l4.2-4.2 1.6 1.6L12 17.4l-5.8-5.8L7.8 10l4.2 4.2V3zM4 19h16v2H4z"/></svg>Pobierz na Androida <small>APK · 1,8&nbsp;MB</small></a>
       <a class="btn drugi" href="https://dzik37.github.io/sol-i-proch/">Graj w przeglądarce</a>
@@ -176,9 +186,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <section id="zwiastun" style="--h:1">
   <div class="wrap">
-    <div class="naglowek"><h2>Zwiastun gry</h2><p>Półtorej minuty z wyspy, pokładu i głębin. Każda scena pochodzi z modeli, które widzisz w grze.</p></div>
+    <div class="naglowek"><h2>Zwiastun gry</h2><p>Pięćdziesiąt sekund z wyspy, pokładu i napadów. Każda scena pochodzi z gry.</p></div>
     <div class="rama">
-      <video id="film" src="zwiastun.mp4" poster="img/poster.jpg" preload="none" playsinline controls></video>
+      <video id="film" src="zwiastun.mp4?v=3" poster="img/poster.jpg?v=3" preload="none" playsinline controls></video>
       <button class="graj" id="graj" type="button" aria-label="Odtwórz zwiastun"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z"/></svg></span></button>
     </div>
   </div>
@@ -188,9 +198,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <div class="naglowek"><h2>Wyspa, talia i rejs</h2><p>Między rejsami rozbudowujesz osadę. Na morzu każda wyspa na mapie to walka, skarb albo przygoda.</p></div>
     <div class="kafle">
-      <article class="kafel"><figure><img src="img/wyspa.jpg" alt="Rozbudowana wyspa w grze: twierdza, tawerna, armaty i domy" loading="lazy"></figure><div><h3>Buduj osadę</h3><p>24 budynki, każdy do 7. poziomu. Tartak daje drewno, tawerna rum, a twierdza chroni wszystko.</p></div></article>
-      <article class="kafel"><figure><img src="img/walka.jpg" alt="Kapitan walczy z krabem na plaży" loading="lazy"></figure><div><h3>Walcz kartami</h3><p>Grasz turami: atak, osłona, ogień i klątwy. Wróg pokazuje, co zrobi, więc liczy się plan.</p></div></article>
-      <article class="kafel"><figure><img src="img/kraken.jpg" alt="Kraken wynurza się przy statku nocą" loading="lazy"></figure><div><h3>Pokonaj władców</h3><p>Każde wody mają swojego władcę, od Króla Krabów po krakena. 50 potworów czeka na morzu.</p></div></article>
+      <article class="kafel"><figure><img src="img/wyspa.jpg?v=3" alt="Rozbudowana osada z twierdzą, domami i latarnią" loading="lazy"></figure><div><h3>Buduj osadę</h3><p>26 budynków, większość do 7. poziomu. Tartak daje drewno, tawerna leczy kapitana, a działa bronią wyspy.</p></div></article>
+      <article class="kafel"><figure><img src="img/walka.jpg?v=3" alt="Beczka prochu wybucha przed wrogim kapitanem" loading="lazy"></figure><div><h3>Walcz kartami</h3><p>Grasz turami: atak, osłona, ogień i klątwy. Wróg pokazuje, co zrobi, więc liczy się plan.</p></div></article>
+      <article class="kafel"><figure><img src="img/kraken.jpg?v=3" alt="Kraken atakuje macką kapitana na pokładzie" loading="lazy"></figure><div><h3>Pokonaj władców</h3><p>Każde wody mają swojego władcę, od Krabmirała po Kościanego Smoka. 50 potworów czeka na morzu.</p></div></article>
+      <article class="kafel"><figure><img src="img/napad.jpg?v=3" alt="Ośmiornice, balony i kraby szturmują wrogą twierdzę" loading="lazy"></figure><div><h3>Napadaj na wyspy</h3><p>16 rodzajów wojska i 10 wysp do zdobycia. Możesz też najechać innych graczy.</p></div></article>
     </div>
   </div>
 </section>
@@ -198,7 +209,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section id="karty" style="--h:1">
   <div class="wrap karty-uk">
     <div>
-      <h2>Ponad 200 kart w ośmiu rodach</h2>
+      <h2>274 karty w ośmiu rodach</h2>
       <ul class="rody">
         <li style="--k:#cf4522">Proch</li><li style="--k:#a82442">Ostrza</li><li style="--k:#4b6079">Żelazo</li><li style="--k:#1279a8">Morze</li>
         <li style="--k:#a8660f">Rum</li><li style="--k:#257a46">Załoga</li><li style="--k:#6a3a9c">Klątwa</li><li style="--k:#86690a">Skarb</li>
@@ -206,9 +217,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <p class="lead">Karty zdobywasz w rejsach i skrzyniach. Tanie grasz co turę, a te za 10 rumu potrafią odwrócić każdą bitwę.</p>
     </div>
     <div class="wachlarz" id="wachlarz" aria-hidden="true">
-      <img src="img/k0.webp" alt="" style="--i:0;--d:40"><img src="img/k1.webp" alt="" style="--i:1;--d:14"><img src="img/k2.webp" alt="" style="--i:2;--d:2">
-      <img src="img/k3.webp" alt="" style="--i:3;--d:0"><img src="img/k4.webp" alt="" style="--i:4;--d:2"><img src="img/k5.webp" alt="" style="--i:5;--d:14"><img src="img/k6.webp" alt="" style="--i:6;--d:40">
+      <img src="img/k0.webp?v=3" alt="" style="--i:0;--d:40"><img src="img/k1.webp?v=3" alt="" style="--i:1;--d:14"><img src="img/k2.webp?v=3" alt="" style="--i:2;--d:2">
+      <img src="img/k3.webp?v=3" alt="" style="--i:3;--d:0"><img src="img/k4.webp?v=3" alt="" style="--i:4;--d:2"><img src="img/k5.webp?v=3" alt="" style="--i:5;--d:14"><img src="img/k6.webp?v=3" alt="" style="--i:6;--d:40">
     </div>
+  </div>
+</section>
+
+<section id="jak" style="--h:1">
+  <div class="wrap">
+    <div class="naglowek"><h2>Jak grać</h2><p>Tyle wystarczy na pierwszy wieczór. Resztę znajdziesz w poradniku.</p></div>
+    <ol class="kroki">
+      <li><h3>Zbuduj</h3><p>Zacznij od Tartaku, potem Domek, Farma i Studnia. Mieszkańcy przypłyną sami i zaczną płacić podatki.</p></li>
+      <li><h3>Wypłyń</h3><p>Wybierz wyspę na mapie i rzucaj karty palcem w górę. Dymek nad wrogiem mówi, co zrobi za chwilę.</p></li>
+      <li><h3>Ulepszaj</h3><p>Po rejsie otwierasz skrzynie. Zbieraj karty jednego rodu, bo od pięciu sztuk działają razem mocniej.</p></li>
+    </ol>
+    <a class="btn" href="poradnik.html">Czytaj cały poradnik</a>
   </div>
 </section>
 
@@ -241,7 +264,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </section>
 </main>
 
-<footer><div class="wrap"><span>Sól i Proch · 2026</span><a href="https://dzik37.github.io/sol-i-proch/">Graj w przeglądarce</a></div></footer>
+<footer><div class="wrap"><span>Sól i Proch · 2026</span><a href="poradnik.html">Poradnik</a><a href="https://dzik37.github.io/sol-i-proch/">Graj w przeglądarce</a></div></footer>
 
 <script>
 const nav = document.getElementById('nav');
